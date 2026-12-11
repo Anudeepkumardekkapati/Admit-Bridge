@@ -7,33 +7,25 @@ This guide deploys the **whole project** so anyone with the link can use it:
 | Frontend (React) | Vite | **Vercel** (free) |
 | Backend (Express API) | Node | **Render** (free) |
 | ML prediction service | FastAPI | **Render** (free) |
-| Database | MongoDB | **MongoDB Atlas** (free) |
+| Database | JSON file (`server/data/db.json`) | ships with the backend — **no database service** |
 
 The repo already contains `render.yaml` (one-click Render Blueprint) and
 `vercel.json` (tells Vercel the frontend is in `client/`).
 
+> **No MongoDB Atlas step exists any more.** The backend reads and writes
+> `server/data/db.json` directly, so the only secret you must provide is
+> `JWT_SECRET`.
+
 ---
 
-## Step 1 — MongoDB Atlas (free, ~10 min)
-
-1. Go to <https://www.mongodb.com/cloud/atlas> → sign up → create an **M0 free cluster**.
-2. In **Database Access** → **Add New Database User** (e.g. `admin` / a strong password). Save these.
-3. In **Network Access** → **Add IP Address** → **Allow access from anywhere** (`0.0.0.0/0`).
-4. Click **Connect** → **Drivers** → copy the connection string. It looks like:
-   ```
-   mongodb+srv://admin:<password>@cluster0.xxxxx.mongodb.net/admitbridge
-   ```
-   Replace `<password>` with the real one.
-
-## Step 2 — Backend + ML on Render (free, ~10 min)
+## Step 1 — Backend + ML on Render (free, ~10 min)
 
 Option A — **One click with the Blueprint** (recommended):
 1. Go to <https://render.com> → sign up with GitHub → **New** → **Blueprint**.
 2. Select the **Admit-Bridge** repo → Render reads `render.yaml` and creates **two services**:
    - `admitbridge-server` (Express API)
    - `admitbridge-ml` (FastAPI)
-3. For `admitbridge-server`, Render will ask for the env vars you marked as secrets:
-   - `MONGODB_URI` → paste the Atlas string from Step 1
+3. For `admitbridge-server`, Render will ask for the env var marked as a secret:
    - `JWT_SECRET` → any long random string (e.g. a password-manager generated value)
 4. Click **Apply** → wait ~3–5 min for both services to build.
 5. Note the two URLs you get:
@@ -43,22 +35,29 @@ Option A — **One click with the Blueprint** (recommended):
 
 Option B — **Manual** (same result, more clicks):
 - Create two Web Services on Render, exactly as in the Blueprint:
-  - API: root dir `server`, build `npm install`, start `node server.js`, env `MONGODB_URI` + `JWT_SECRET` + `ML_SERVICE_URL=https://admitbridge-ml.onrender.com`, health check path `/api/health`.
+  - API: root dir `server`, build `npm install`, start `node server.js`, env `JWT_SECRET` + `ML_SERVICE_URL=https://admitbridge-ml.onrender.com`, health check path `/api/health`.
   - ML: root dir `ml`, build `pip install -r requirements.txt`, start `uvicorn app:app --host 0.0.0.0 --port $PORT`.
 
-## Step 3 — Seed the database (one command, ~1 min)
+## Step 2 — Seed the database (one command, ~1 min)
 
-The Atlas DB starts empty — no users exist yet. From your machine:
+The JSON file starts empty on a fresh deploy — no users exist yet. From your
+machine, pointed at the deployed API:
 
 ```bash
 cd server
-MONGODB_URI="mongodb+srv://admin:<password>@cluster0.xxxxx.mongodb.net/admitbridge" npm run seed
+ML_SERVICE_URL=https://admitbridge-ml.onrender.com npm run seed
 ```
 
-You should see `Users seeded!`, `Applications seeded!`, etc.
+You should see `Universities seeded: 13`, `Users seeded: 4`, etc.
 (If you later reset the DB, just run this again — it wipes and re-seeds.)
 
-## Step 4 — Frontend on Vercel (free, ~3 min) ← the link you share
+> **Persistence caveat:** Render's free tier disk is **ephemeral** — every
+> re-deploy or restart restores the version of `db.json` that was committed to
+> the repo. Commit `server/data/db.json` after seeding if you want the demo data
+> to survive deploys. For durable data, move the store to a persistent disk or a
+> hosted database later; only `src/config/db.js` would change.
+
+## Step 3 — Frontend on Vercel (free, ~3 min) ← the link you share
 
 1. Go to <https://vercel.com> → sign up with GitHub → **Add New Project**.
 2. Import the **Admit-Bridge** repo. Vercel reads `vercel.json` and automatically
@@ -68,7 +67,7 @@ You should see `Users seeded!`, `Applications seeded!`, etc.
 4. Click **Deploy** → in ~1 min you get your shareable link:
    `https://admitbridge.vercel.app`
 
-## Step 5 — Share it
+## Step 4 — Share it
 
 ```text
 Check out AdmitBridge 👉 https://admitbridge.vercel.app

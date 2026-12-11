@@ -2,6 +2,7 @@ const Prediction = require("../models/Prediction");
 const University = require("../models/University");
 const StudentProfile = require("../models/StudentProfile");
 const config = require("../config/env");
+const { clone, attachOne } = require("../utils/serialize");
 
 // Local heuristic used as a fallback when the ML service is unreachable.
 const calculateProbability = (studentProfile, university) => {
@@ -12,7 +13,6 @@ const calculateProbability = (studentProfile, university) => {
     (university.acceptanceRate || 50) + greDiff * 2 + cgpaDiff * 10;
 
   baseProbability = Math.max(5, Math.min(95, baseProbability));
-
   return Math.round(baseProbability);
 };
 
@@ -22,8 +22,9 @@ const categorizeProbability = (prob) => {
   return "Ambitious";
 };
 
-// Build Prediction docs from a list of { university, probabilityScore, category, reason }.
-const buildPredictionDocs = (userId, studentProfile, results) =>
+// Build stored prediction rows from a list of
+// { university, probabilityScore, category, reason }.
+const buildRows = (userId, studentProfile, results) =>
   results.map((r) => ({
     student: userId,
     university: r.university,
@@ -88,41 +89,61 @@ const callMLService = async (studentProfile, universities) => {
 // Local fallback: same shape as the ML service response.
 const localFallback = (studentProfile, universities) =>
   universities
-    .map((uni) => ({
-      university: uni._id,
-      probabilityScore: calculateProbability(studentProfile, uni),
-      category: categorizeProbability(
-        calculateProbability(studentProfile, uni)
-      ),
-      reason: "Rule-based estimate (ML service unavailable)",
+    .map((uni) => {
+      const probabilityScore = calculateProbability(studentProfile, uni);
+      return {
+        university: uni._id,
+        probabilityScore,
+        category: categorizeProbability(probabilityScore),
+        reason: "Rule-based estimate (ML service unavailable)",
+      };
+    })
+    .sort((a, b) => b.probabilityScore - a.probabilityScore);
+
+// Keep only ML results that map onto a university we actually have.
+const mapMLResults = (mlResults, universities) => {
+  const known = new Set(universities.map((u) => u._id));
+  return mlResults
+    .filter((r) => r && known.has(String(r.universityId)))
+    .map((r) => ({
+      university: String(r.universityId),
+      probabilityScore: Math.max(0, Math.min(100, Number(r.probabilityScore) || 0)),
+      category: ["Safe", "Target", "Ambitious"].includes(r.category)
+        ? r.category
+        : categorizeProbability(Number(r.probabilityScore) || 0),
+      reason: r.reason || "",
     }))
     .sort((a, b) => b.probabilityScore - a.probabilityScore);
+};
+
+const withUniversity = (row) => {
+  const doc = clone(row);
+  attachOne(doc, "university", University.findById);
+  return doc;
+};
 
 // @desc    Generate predictions for a student
 // @route   POST /api/prediction/generate
 // @access  Private (Student)
 exports.generatePredictions = async (req, res) => {
   try {
-    const studentProfile = await StudentProfile.findOne({ user: req.user._id });
+    const studentProfile = StudentProfile.findByUser(req.user._id);
     if (!studentProfile) {
       return res
         .status(400)
         .json({ message: "Please complete your profile first" });
     }
 
-    const universities = await University.find();
+    const universities = University.all();
 
-    // Try the ML service; fall back to the local heuristic if unavailable.
     let results;
     let usedML = true;
     try {
       const mlResults = await callMLService(studentProfile, universities);
-      results = mlResults.map((r) => ({
-        university: r.universityId,
-        probabilityScore: r.probabilityScore,
-        category: r.category,
-        reason: r.reason,
-      }));
+      results = mapMLResults(mlResults, universities);
+      if (results.length === 0) {
+        throw new Error("ML service returned no usable results");
+      }
     } catch (error) {
       console.warn(
         `ML service unavailable (${error.message}), using local fallback`
@@ -131,22 +152,19 @@ exports.generatePredictions = async (req, res) => {
       results = localFallback(studentProfile, universities);
     }
 
-    const docs = buildPredictionDocs(req.user._id, studentProfile, results);
+    await Prediction.replaceForStudent(
+      req.user._id,
+      buildRows(req.user._id, studentProfile, results)
+    );
 
-    await Prediction.deleteMany({ student: req.user._id });
-    await Prediction.insertMany(docs);
+    const predictions = Prediction.findByStudent(req.user._id).map(
+      withUniversity
+    );
 
-    const populatedPredictions = await Prediction.find({
-      student: req.user._id,
-    }).populate("university");
-
-    res.json({
-      usedML,
-      predictions: populatedPredictions,
-    });
+    return res.json({ usedML, predictions });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -155,12 +173,12 @@ exports.generatePredictions = async (req, res) => {
 // @access  Private (Student)
 exports.getPredictions = async (req, res) => {
   try {
-    const predictions = await Prediction.find({ student: req.user._id }).populate(
-      "university"
+    const predictions = Prediction.findByStudent(req.user._id).map(
+      withUniversity
     );
-    res.json(predictions);
+    return res.json(predictions);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };

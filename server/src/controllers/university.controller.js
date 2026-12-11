@@ -1,21 +1,16 @@
 const University = require("../models/University");
+const { clone } = require("../utils/serialize");
 
 // @desc    List all universities (public catalog)
-// @route   GET /api/universities
+// @route   GET /api/universities?country=&q=
 // @access  Public
 exports.getUniversities = async (req, res) => {
   try {
-    const { country, q } = req.query;
-    const filter = {};
-    if (country) filter.country = country;
-    if (q) {
-      filter.name = { $regex: q, $options: "i" };
-    }
-    const universities = await University.find(filter).sort({ worldRank: 1 });
-    res.json(universities);
+    const universities = University.query(req.query || {}).map(clone);
+    return res.json(universities);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -24,13 +19,13 @@ exports.getUniversities = async (req, res) => {
 // @access  Public
 exports.getUniversityById = async (req, res) => {
   try {
-    const university = await University.findById(req.params.id);
+    const university = University.findById(req.params.id);
     if (!university) {
       return res.status(404).json({ message: "University not found" });
     }
-    res.json(university);
+    return res.json(clone(university));
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };

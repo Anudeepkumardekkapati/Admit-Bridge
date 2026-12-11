@@ -1,0 +1,1198 @@
+{
+  "users": [
+    {
+      "_id": "6ae955b0d35aab798c50d53f",
+      "name": "Admin User",
+      "email": "admin@admitbridge.com",
+      "role": "admin",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T03:32:00.419Z",
+      "updatedAt": "2026-12-11T10:19:34.643Z",
+      "password": "$2b$10$T74EvpQOi9PPigX3U4NbD.BvHeW1nE9Slo.Y5b6FH1/P2heDTKNAG",
+      "lastLoginAt": "2026-12-11T10:19:34.643Z"
+    },
+    {
+      "_id": "6ae955b00c3fcc14ecadd852",
+      "name": "John Consultant",
+      "email": "consultant@admitbridge.com",
+      "role": "consultant",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T03:32:00.474Z",
+      "updatedAt": "2026-12-11T10:19:26.193Z",
+      "password": "$2b$10$ZxyHB5BMa35X7IvZ2r1jW./beQfSi8F0FQNyqEelMp.hDvW63qK9y",
+      "lastLoginAt": "2026-12-11T10:19:26.193Z"
+    },
+    {
+      "_id": "6ae955b059cf04b01eb2b991",
+      "name": "Alice Student",
+      "email": "student@admitbridge.com",
+      "role": "student",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T03:32:00.526Z",
+      "updatedAt": "2026-12-11T10:19:13.189Z",
+      "password": "$2b$10$LBanM6ONpwrLG68hktQeKOUag5W2kz.KcZ33rObpEYWEOgL3fR9cC",
+      "lastLoginAt": "2026-12-11T10:19:13.189Z"
+    },
+    {
+      "_id": "6ae955b076c9386036533994",
+      "name": "Anudeep Kumar",
+      "email": "anudeep@example.com",
+      "role": "student",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T03:32:00.579Z",
+      "updatedAt": "2026-11-03T03:32:00.579Z",
+      "password": "$2b$10$U15M0MhzRNj3r7.0OkmxJ.SnJWXmFBqgkujoqeCtCvOBHLAShepc6"
+    },
+    {
+      "_id": "6ae95935446b75f362947d8c",
+      "name": "anudeep",
+      "email": "anudeep@gmail.com",
+      "role": "student",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T03:47:01.495Z",
+      "updatedAt": "2026-11-03T04:40:45.135Z",
+      "password": "$2b$10$xeoCkEws0VUX71AyCKIYne3zy8fm6lx86RCSAJ5Tgnud4udLR0cM6",
+      "lastLoginAt": "2026-11-03T04:40:45.135Z"
+    },
+    {
+      "_id": "6ae9669f2fd69d6ffee853e0",
+      "name": "consultant",
+      "email": "consultant@gmail.com",
+      "role": "consultant",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T04:44:15.374Z",
+      "updatedAt": "2026-11-03T04:45:07.889Z",
+      "password": "$2b$10$9XY9z.GZbPGRCGnY27U9WON2qOlrMCVFJYBx1wSncHnq5sL6/NVY2",
+      "lastLoginAt": "2026-11-03T04:45:07.889Z"
+    },
+    {
+      "_id": "6ae967032c39ff7301998061",
+      "name": "admin",
+      "email": "admin@gmail.com",
+      "role": "admin",
+      "authProvider": "local",
+      "createdAt": "2026-11-03T04:45:55.272Z",
+      "updatedAt": "2026-11-03T04:45:55.272Z",
+      "password": "$2b$10$mx6yKB3./6fMNkcz2ES3S.7NbUjlMxi0dQ9cXRlUCZq0/rAsyK5j6"
+    }
+  ],
+  "universities": [
+    {
+      "_id": "6ae955b033b7e39983641729",
+      "name": "Stanford University",
+      "country": "USA",
+      "location": "Stanford, California",
+      "eligibility": "Bachelor's degree with strong academics; GRE required",
+      "applicationDeadline": "Dec 5, 2026",
+      "worldRank": 3,
+      "avgGre": 330,
+      "avgToefl": 110,
+      "ieltsRequirement": 7.5,
+      "greRequirement": 320,
+      "avgCgpa": 9.5,
+      "acceptanceRate": 4,
+      "tuitionFee": 60000,
+      "requirements": [
+        "Statement of Purpose",
+        "2 Letters of Recommendation",
+        "Transcripts",
+        "GRE Scores"
+      ],
+      "programs": [
+        "Computer Science",
+        "Electrical Engineering",
+        "Data Science"
+      ],
+      "createdAt": "2026-11-03T03:32:00.414Z",
+      "updatedAt": "2026-11-03T03:32:00.414Z"
+    },
+    {
+      "_id": "6ae955b018d14f37b3efbd3d",
+      "name": "Massachusetts Institute of Technology (MIT)",
+      "country": "USA",
+      "location": "Cambridge, Massachusetts",
+      "eligibility": "Bachelor's degree in related field; GRE strongly recommended",
+      "applicationDeadline": "Dec 1, 2026",
+      "worldRank": 1,
+      "avgGre": 332,
+      "avgToefl": 112,
+      "ieltsRequirement": 7.5,
+      "greRequirement": 325,
+      "avgCgpa": 9.6,
+      "acceptanceRate": 5,
+      "tuitionFee": 58000,
+      "requirements": [
+        "Statement of Purpose",
+        "3 Letters of Recommendation",
+        "Transcripts",
+        "GRE Scores"
+      ],
+      "programs": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Robotics"
+      ],
+      "createdAt": "2026-11-03T03:32:00.416Z",
+      "updatedAt": "2026-11-03T03:32:00.416Z"
+    },
+    {
+      "_id": "6ae955b03720cf032a10c149",
+      "name": "University of Toronto",
+      "country": "Canada",
+      "location": "Toronto, Ontario",
+      "eligibility": "Bachelor's degree; English proficiency required",
+      "applicationDeadline": "Jan 15, 2027",
+      "worldRank": 25,
+      "avgGre": 320,
+      "avgToefl": 105,
+      "ieltsRequirement": 7,
+      "greRequirement": 315,
+      "avgCgpa": 8.5,
+      "acceptanceRate": 35,
+      "tuitionFee": 45000,
+      "requirements": [
+        "Statement of Interest",
+        "2 Letters of Recommendation",
+        "Transcripts"
+      ],
+      "programs": [
+        "Computer Science",
+        "Information Systems",
+        "Data Science"
+      ],
+      "createdAt": "2026-11-03T03:32:00.416Z",
+      "updatedAt": "2026-11-03T03:32:00.416Z"
+    },
+    {
+      "_id": "6ae955b080f7202488ff420b",
+      "name": "Technical University of Munich",
+      "country": "Germany",
+      "location": "Munich, Bavaria",
+      "eligibility": "Bachelor's degree in a relevant field; no GRE for most programs",
+      "applicationDeadline": "May 31, 2027",
+      "worldRank": 50,
+      "avgGre": 315,
+      "avgToefl": 100,
+      "ieltsRequirement": 6.5,
+      "greRequirement": 310,
+      "avgCgpa": 8,
+      "acceptanceRate": 20,
+      "tuitionFee": 3000,
+      "requirements": [
+        "Transcripts",
+        "CV",
+        "Motivation Letter",
+        "German or English proficiency"
+      ],
+      "programs": [
+        "Informatics",
+        "Data Engineering",
+        "Computer Science"
+      ],
+      "createdAt": "2026-11-03T03:32:00.416Z",
+      "updatedAt": "2026-11-03T03:32:00.416Z"
+    },
+    {
+      "_id": "6ae955b02c567de0523b0964",
+      "name": "University of British Columbia",
+      "country": "Canada",
+      "location": "Vancouver, British Columbia",
+      "eligibility": "Bachelor's degree with minimum B+ average; English proficiency required",
+      "applicationDeadline": "Jan 31, 2027",
+      "worldRank": 40,
+      "avgGre": 318,
+      "avgToefl": 100,
+      "ieltsRequirement": 6.5,
+      "greRequirement": 310,
+      "avgCgpa": 8.2,
+      "acceptanceRate": 45,
+      "tuitionFee": 38000,
+      "requirements": [
+        "Statement of Interest",
+        "2 Letters of Recommendation",
+        "Transcripts"
+      ],
+      "programs": [
+        "Computer Science",
+        "Business Analytics",
+        "Engineering"
+      ],
+      "createdAt": "2026-11-03T03:32:00.416Z",
+      "updatedAt": "2026-11-03T03:32:00.416Z"
+    },
+    {
+      "_id": "6ae955b03db13f553818c60e",
+      "name": "University of Melbourne",
+      "country": "Australia",
+      "location": "Melbourne, Victoria",
+      "eligibility": "Bachelor's degree; English proficiency required",
+      "applicationDeadline": "Oct 31, 2026",
+      "worldRank": 33,
+      "avgGre": 312,
+      "avgToefl": 94,
+      "ieltsRequirement": 6.5,
+      "greRequirement": 305,
+      "avgCgpa": 7.8,
+      "acceptanceRate": 55,
+      "tuitionFee": 40000,
+      "requirements": [
+        "Transcripts",
+        "Personal Statement",
+        "English Proficiency"
+      ],
+      "programs": [
+        "Computer Science",
+        "Data Science",
+        "Information Systems"
+      ],
+      "createdAt": "2026-11-03T03:32:00.417Z",
+      "updatedAt": "2026-11-03T03:32:00.417Z"
+    },
+    {
+      "_id": "6ae955b0bc54c6f154fee804",
+      "name": "National University of Singapore",
+      "country": "Singapore",
+      "location": "Singapore",
+      "eligibility": "Bachelor's degree with strong grades; GRE for competitive programs",
+      "applicationDeadline": "Jan 15, 2027",
+      "worldRank": 8,
+      "avgGre": 325,
+      "avgToefl": 105,
+      "ieltsRequirement": 7,
+      "greRequirement": 318,
+      "avgCgpa": 9,
+      "acceptanceRate": 12,
+      "tuitionFee": 30000,
+      "requirements": [
+        "Statement of Purpose",
+        "2 Letters of Recommendation",
+        "Transcripts",
+        "GRE Scores"
+      ],
+      "programs": [
+        "Computer Science",
+        "Data Science",
+        "Artificial Intelligence"
+      ],
+      "createdAt": "2026-11-03T03:32:00.417Z",
+      "updatedAt": "2026-11-03T03:32:00.417Z"
+    },
+    {
+      "_id": "6ae955b059c4667133a477ba",
+      "name": "ETH Zurich",
+      "country": "Switzerland",
+      "location": "Zurich",
+      "eligibility": "Bachelor's degree with excellent grades; strong quantitative background",
+      "applicationDeadline": "Dec 15, 2026",
+      "worldRank": 9,
+      "avgGre": 328,
+      "avgToefl": 108,
+      "ieltsRequirement": 7,
+      "greRequirement": 320,
+      "avgCgpa": 9.2,
+      "acceptanceRate": 10,
+      "tuitionFee": 2500,
+      "requirements": [
+        "Transcripts",
+        "CV",
+        "2 Letters of Recommendation",
+        "Motivation Letter"
+      ],
+      "programs": [
+        "Computer Science",
+        "Data Science",
+        "Robotics"
+      ],
+      "createdAt": "2026-11-03T03:32:00.417Z",
+      "updatedAt": "2026-11-03T03:32:00.417Z"
+    },
+    {
+      "_id": "6ae955b07d059448a32ae401",
+      "name": "University of Edinburgh",
+      "country": "UK",
+      "location": "Edinburgh, Scotland",
+      "eligibility": "Bachelor's degree; English proficiency required; GRE optional",
+      "applicationDeadline": "Mar 31, 2027",
+      "worldRank": 27,
+      "avgGre": 315,
+      "avgToefl": 100,
+      "ieltsRequirement": 7,
+      "greRequirement": 310,
+      "avgCgpa": 8.3,
+      "acceptanceRate": 50,
+      "tuitionFee": 32000,
+      "requirements": [
+        "Personal Statement",
+        "2 Letters of Recommendation",
+        "Transcripts"
+      ],
+      "programs": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Informatics"
+      ],
+      "createdAt": "2026-11-03T03:32:00.417Z",
+      "updatedAt": "2026-11-03T03:32:00.417Z"
+    },
+    {
+      "_id": "6ae955b06563228ea9bf96bf",
+      "name": "Delft University of Technology",
+      "country": "Netherlands",
+      "location": "Delft, South Holland",
+      "eligibility": "Bachelor's degree in a relevant engineering field; CGPA requirement",
+      "applicationDeadline": "Apr 1, 2027",
+      "worldRank": 57,
+      "avgGre": 310,
+      "avgToefl": 95,
+      "ieltsRequirement": 6.5,
+      "greRequirement": 305,
+      "avgCgpa": 7.8,
+      "acceptanceRate": 25,
+      "tuitionFee": 20000,
+      "requirements": [
+        "Transcripts",
+        "CV",
+        "Motivation Letter",
+        "Portfolio (design programs)"
+      ],
+      "programs": [
+        "Computer Science",
+        "Data Science",
+        "Engineering"
+      ],
+      "createdAt": "2026-11-03T03:32:00.418Z",
+      "updatedAt": "2026-11-03T03:32:00.418Z"
+    },
+    {
+      "_id": "6ae955b0d11b03020937f6ae",
+      "name": "Arizona State University",
+      "country": "USA",
+      "location": "Tempe, Arizona",
+      "eligibility": "Bachelor's degree; GRE optional for most programs",
+      "applicationDeadline": "Jun 1, 2027",
+      "worldRank": 200,
+      "avgGre": 305,
+      "avgToefl": 90,
+      "ieltsRequirement": 6.5,
+      "greRequirement": 300,
+      "avgCgpa": 7.2,
+      "acceptanceRate": 88,
+      "tuitionFee": 28000,
+      "requirements": [
+        "Transcripts",
+        "Resume",
+        "Statement of Purpose"
+      ],
+      "programs": [
+        "Computer Science",
+        "Data Science",
+        "Business Analytics"
+      ],
+      "createdAt": "2026-11-03T03:32:00.418Z",
+      "updatedAt": "2026-11-03T03:32:00.418Z"
+    },
+    {
+      "_id": "6ae955b0b2e0e0794f43292f",
+      "name": "University of Waterloo",
+      "country": "Canada",
+      "location": "Waterloo, Ontario",
+      "eligibility": "Bachelor's degree; strong math background; co-op program experience preferred",
+      "applicationDeadline": "Jan 15, 2027",
+      "worldRank": 112,
+      "avgGre": 318,
+      "avgToefl": 100,
+      "ieltsRequirement": 7,
+      "greRequirement": 310,
+      "avgCgpa": 8.6,
+      "acceptanceRate": 40,
+      "tuitionFee": 42000,
+      "requirements": [
+        "Transcripts",
+        "2 Letters of Recommendation",
+        "Statement of Interest"
+      ],
+      "programs": [
+        "Computer Science",
+        "Software Engineering",
+        "Data Science"
+      ],
+      "createdAt": "2026-11-03T03:32:00.419Z",
+      "updatedAt": "2026-11-03T03:32:00.419Z"
+    },
+    {
+      "_id": "6ae955b0b78e79852bffa74b",
+      "name": "University of Auckland",
+      "country": "New Zealand",
+      "location": "Auckland",
+      "eligibility": "Bachelor's degree; English proficiency required; GRE optional",
+      "applicationDeadline": "Jul 1, 2027",
+      "worldRank": 95,
+      "avgGre": 305,
+      "avgToefl": 90,
+      "ieltsRequirement": 6.5,
+      "greRequirement": 300,
+      "avgCgpa": 7.5,
+      "acceptanceRate": 65,
+      "tuitionFee": 35000,
+      "requirements": [
+        "Transcripts",
+        "Personal Statement",
+        "English Proficiency"
+      ],
+      "programs": [
+        "Computer Science",
+        "Information Systems",
+        "Business Analytics"
+      ],
+      "createdAt": "2026-11-03T03:32:00.419Z",
+      "updatedAt": "2026-11-03T03:32:00.419Z"
+    }
+  ],
+  "studentProfiles": [
+    {
+      "_id": "6ae955b0bf833b0927049263",
+      "user": "6ae955b059cf04b01eb2b991",
+      "researchExperience": 12,
+      "workExperience": 6,
+      "greScore": 325,
+      "toeflScore": 108,
+      "ieltsScore": 7.5,
+      "cgpa": 9,
+      "percentage": 90,
+      "budget": 45000,
+      "preferredCountry": "Canada",
+      "intendedMajor": "Computer Science",
+      "specialization": "Artificial Intelligence",
+      "bachelorDegree": "B.Tech in Computer Science",
+      "bachelorUniversity": "IIT Delhi",
+      "targetTerm": "Fall 2027",
+      "skills": [
+        "Python",
+        "Machine Learning",
+        "SQL",
+        "PyTorch"
+      ],
+      "createdAt": "2026-11-03T03:32:00.632Z",
+      "updatedAt": "2026-11-03T03:32:00.632Z"
+    },
+    {
+      "_id": "6ae955b0809f077a3da097d2",
+      "user": "6ae955b076c9386036533994",
+      "researchExperience": 6,
+      "workExperience": 24,
+      "greScore": 315,
+      "toeflScore": 102,
+      "ieltsScore": 7.5,
+      "cgpa": 8.4,
+      "percentage": 84,
+      "budget": 35000,
+      "preferredCountry": "USA",
+      "intendedMajor": "MS Computer Science",
+      "specialization": "Data Science",
+      "bachelorDegree": "B.Tech in Information Technology",
+      "bachelorUniversity": "JNTU Hyderabad",
+      "targetTerm": "Fall 2027",
+      "skills": [
+        "Java",
+        "Python",
+        "AWS",
+        "Big Data"
+      ],
+      "createdAt": "2026-11-03T03:32:00.632Z",
+      "updatedAt": "2026-11-03T03:32:00.632Z"
+    },
+    {
+      "_id": "6ae9661293bd1d1e600b701f",
+      "user": "6ae95935446b75f362947d8c",
+      "researchExperience": 12,
+      "workExperience": 24,
+      "greScore": 320,
+      "toeflScore": 105,
+      "ieltsScore": 7,
+      "cgpa": 8.7,
+      "percentage": 87,
+      "budget": 40000,
+      "intendedMajor": "ms computer science",
+      "specialization": "Data science",
+      "bachelorDegree": "B.tech computer engineering",
+      "bachelorUniversity": "IIT delhi",
+      "targetTerm": "2027",
+      "skills": [
+        "python",
+        "ml"
+      ],
+      "createdAt": "2026-11-03T04:41:54.670Z",
+      "updatedAt": "2026-11-03T04:41:56.018Z"
+    }
+  ],
+  "consultantProfiles": [
+    {
+      "_id": "6ae955b0acd5f2379479656e",
+      "user": "6ae955b00c3fcc14ecadd852",
+      "expertise": [
+        "USA",
+        "Canada",
+        "Computer Science"
+      ],
+      "bio": "Expert in graduate admissions for STEM programs.",
+      "assignedStudents": [
+        "6ae955b059cf04b01eb2b991",
+        "6ae955b076c9386036533994"
+      ],
+      "createdAt": "2026-11-03T03:32:00.632Z",
+      "updatedAt": "2026-11-03T03:32:00.632Z"
+    },
+    {
+      "_id": "6ae966a0940682a3f4d6d77b",
+      "user": "6ae9669f2fd69d6ffee853e0",
+      "expertise": [],
+      "bio": "",
+      "assignedStudents": [
+        "6ae955b076c9386036533994",
+        "6ae955b059cf04b01eb2b991"
+      ],
+      "createdAt": "2026-11-03T04:44:16.395Z",
+      "updatedAt": "2026-11-03T04:46:18.809Z"
+    }
+  ],
+  "applications": [
+    {
+      "_id": "6ae955b0c02f830866f470d9",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b03720cf032a10c149",
+      "course": "Data Science",
+      "status": "Shortlisted",
+      "submittedDate": "2026-10-22T03:32:00.633Z",
+      "studentName": "Alice Student",
+      "studentEmail": "student@admitbridge.com",
+      "universityName": "University of Toronto",
+      "country": "Canada",
+      "createdAt": "2026-11-03T03:32:00.633Z",
+      "updatedAt": "2026-11-03T03:32:00.633Z"
+    },
+    {
+      "_id": "6ae955b06a737f5d2a8c707f",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b080f7202488ff420b",
+      "course": "Computer Science",
+      "status": "Under Review",
+      "submittedDate": "2026-10-29T03:32:00.633Z",
+      "studentName": "Alice Student",
+      "studentEmail": "student@admitbridge.com",
+      "universityName": "Technical University of Munich",
+      "country": "Germany",
+      "createdAt": "2026-11-03T03:32:00.633Z",
+      "updatedAt": "2026-11-03T03:32:00.633Z"
+    },
+    {
+      "_id": "6ae955b0715bde9cc38a631d",
+      "student": "6ae955b076c9386036533994",
+      "university": "6ae955b03720cf032a10c149",
+      "course": "MS Computer Science",
+      "status": "Applied",
+      "submittedDate": "2026-10-24T03:32:00.633Z",
+      "studentName": "Anudeep Kumar",
+      "studentEmail": "anudeep@example.com",
+      "universityName": "University of Toronto",
+      "country": "Canada",
+      "createdAt": "2026-11-03T03:32:00.633Z",
+      "updatedAt": "2026-11-03T03:32:00.633Z"
+    },
+    {
+      "_id": "6ae955b08c21e2850eb35542",
+      "student": "6ae955b076c9386036533994",
+      "university": "6ae955b02c567de0523b0964",
+      "course": "MS Data Science",
+      "status": "Under Review",
+      "submittedDate": "2026-10-27T03:32:00.633Z",
+      "studentName": "Anudeep Kumar",
+      "studentEmail": "anudeep@example.com",
+      "universityName": "University of British Columbia",
+      "country": "Canada",
+      "createdAt": "2026-11-03T03:32:00.634Z",
+      "updatedAt": "2026-11-03T03:32:00.634Z"
+    },
+    {
+      "_id": "6ae955b0c6cbf3b2d44577e9",
+      "student": "6ae955b076c9386036533994",
+      "university": "6ae955b0bc54c6f154fee804",
+      "course": "MS Artificial Intelligence",
+      "status": "Shortlisted",
+      "submittedDate": "2026-10-31T03:32:00.633Z",
+      "studentName": "Anudeep Kumar",
+      "studentEmail": "anudeep@example.com",
+      "universityName": "National University of Singapore",
+      "country": "Singapore",
+      "createdAt": "2026-11-03T03:32:00.634Z",
+      "updatedAt": "2026-11-03T03:32:00.634Z"
+    },
+    {
+      "_id": "6ae9662a706e5bf231a04515",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b0d11b03020937f6ae",
+      "course": "Computer Science",
+      "status": "Applied",
+      "submittedDate": "2026-11-03T04:42:18.288Z",
+      "studentName": "anudeep",
+      "studentEmail": "anudeep@gmail.com",
+      "universityName": "Arizona State University",
+      "country": "USA",
+      "createdAt": "2026-11-03T04:42:18.288Z",
+      "updatedAt": "2026-11-03T04:42:18.288Z"
+    },
+    {
+      "_id": "6ae9662eda5c71b1062c3ad3",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b06563228ea9bf96bf",
+      "course": "Computer Science",
+      "status": "Applied",
+      "submittedDate": "2026-11-03T04:42:22.434Z",
+      "studentName": "anudeep",
+      "studentEmail": "anudeep@gmail.com",
+      "universityName": "Delft University of Technology",
+      "country": "Netherlands",
+      "createdAt": "2026-11-03T04:42:22.434Z",
+      "updatedAt": "2026-11-03T04:42:22.434Z"
+    },
+    {
+      "_id": "6ae96631c2f7a7b12d9cdd5c",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b0b78e79852bffa74b",
+      "course": "Computer Science",
+      "status": "Applied",
+      "submittedDate": "2026-11-03T04:42:25.077Z",
+      "studentName": "anudeep",
+      "studentEmail": "anudeep@gmail.com",
+      "universityName": "University of Auckland",
+      "country": "New Zealand",
+      "createdAt": "2026-11-03T04:42:25.077Z",
+      "updatedAt": "2026-11-03T04:42:25.077Z"
+    },
+    {
+      "_id": "6ae96633da4d8495534e05cb",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b03db13f553818c60e",
+      "course": "Computer Science",
+      "status": "Applied",
+      "submittedDate": "2026-11-03T04:42:27.428Z",
+      "studentName": "anudeep",
+      "studentEmail": "anudeep@gmail.com",
+      "universityName": "University of Melbourne",
+      "country": "Australia",
+      "createdAt": "2026-11-03T04:42:27.428Z",
+      "updatedAt": "2026-11-03T04:42:27.428Z"
+    }
+  ],
+  "predictions": [
+    {
+      "_id": "6ae955b0627c418970602561",
+      "student": "6ae955b0bf833b0927049263",
+      "university": "6ae955b03720cf032a10c149",
+      "probabilityScore": 82,
+      "category": "Safe",
+      "reason": "GRE and CGPA above typical admitted range; located in your preferred country (Canada)",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b08797316d4a5bada7",
+      "student": "6ae955b0bf833b0927049263",
+      "university": "6ae955b02c567de0523b0964",
+      "probabilityScore": 74,
+      "category": "Safe",
+      "reason": "Strong CGPA match and tuition fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b05e324424a6688fa8",
+      "student": "6ae955b0bf833b0927049263",
+      "university": "6ae955b0bc54c6f154fee804",
+      "probabilityScore": 61,
+      "category": "Target",
+      "reason": "Competitive program; GRE meets the typical requirement",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b018f757af6df46a32",
+      "student": "6ae955b0bf833b0927049263",
+      "university": "6ae955b033b7e39983641729",
+      "probabilityScore": 34,
+      "category": "Ambitious",
+      "reason": "Very low acceptance rate; GRE below the typical 330",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b0fced4a0736875daa",
+      "student": "6ae955b0809f077a3da097d2",
+      "university": "6ae955b0d11b03020937f6ae",
+      "probabilityScore": 88,
+      "category": "Safe",
+      "reason": "Profile comfortably exceeds typical admitted range",
+      "featuresUsed": {
+        "greScore": 315,
+        "cgpa": 8.4,
+        "researchExperience": 6
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b0722abd9d7ee6cec4",
+      "student": "6ae955b0809f077a3da097d2",
+      "university": "6ae955b03720cf032a10c149",
+      "probabilityScore": 66,
+      "category": "Target",
+      "reason": "CGPA slightly above average; located outside your preferred country",
+      "featuresUsed": {
+        "greScore": 315,
+        "cgpa": 8.4,
+        "researchExperience": 6
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b09aae94e037e71e5b",
+      "student": "6ae955b0809f077a3da097d2",
+      "university": "6ae955b059c4667133a477ba",
+      "probabilityScore": 41,
+      "category": "Target",
+      "reason": "Strong program but highly competitive",
+      "featuresUsed": {
+        "greScore": 315,
+        "cgpa": 8.4,
+        "researchExperience": 6
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae955b022156e70776b2a29",
+      "student": "6ae955b0809f077a3da097d2",
+      "university": "6ae955b018d14f37b3efbd3d",
+      "probabilityScore": 22,
+      "category": "Ambitious",
+      "reason": "GRE below the typical 332 and 5% acceptance rate",
+      "featuresUsed": {
+        "greScore": 315,
+        "cgpa": 8.4,
+        "researchExperience": 6
+      },
+      "createdAt": "2026-11-03T03:32:00.635Z",
+      "updatedAt": "2026-11-03T03:32:00.635Z"
+    },
+    {
+      "_id": "6ae956df18b8f6ca9c4f1d4f",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b0d11b03020937f6ae",
+      "probabilityScore": 95,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 305; TOEFL 108 clears the typical 90; CGPA 9.0 exceeds the typical 7.2; Over a year of research experience; Offers Computer Science; Not in your preferred country (USA); Tuition $28,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df654f0c7e62e18859",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b0b78e79852bffa74b",
+      "probabilityScore": 95,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 305; TOEFL 108 clears the typical 90; CGPA 9.0 exceeds the typical 7.5; Over a year of research experience; Offers Computer Science; Not in your preferred country (New Zealand); Tuition $35,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df767c9f5118b574c7",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b03db13f553818c60e",
+      "probabilityScore": 91,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 312; TOEFL 108 clears the typical 94; CGPA 9.0 exceeds the typical 7.8; Over a year of research experience; Offers Computer Science; Not in your preferred country (Australia); Tuition $40,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df3cefd12502b0b23c",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b02c567de0523b0964",
+      "probabilityScore": 85,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 318; TOEFL 108 clears the typical 100; CGPA 9.0 exceeds the typical 8.2; Over a year of research experience; Offers Computer Science; Located in your preferred country (Canada); Tuition $38,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956dfa6e15144e94e03b8",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b06563228ea9bf96bf",
+      "probabilityScore": 82,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 310; TOEFL 108 clears the typical 95; CGPA 9.0 exceeds the typical 7.8; Over a year of research experience; Offers Computer Science; Not in your preferred country (Netherlands); Tuition $20,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df85e41b344131199b",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b0b2e0e0794f43292f",
+      "probabilityScore": 78,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 318; TOEFL 108 clears the typical 100; CGPA 9.0 exceeds the typical 8.6; Over a year of research experience; Offers Computer Science; Located in your preferred country (Canada); Tuition $42,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df7d85db2d9a579445",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b07d059448a32ae401",
+      "probabilityScore": 72,
+      "category": "Safe",
+      "reason": "GRE 325 meets or exceeds the typical 315; TOEFL 108 clears the typical 100; CGPA 9.0 exceeds the typical 8.3; Over a year of research experience; Offers Computer Science; Not in your preferred country (UK); Tuition $32,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df11f55a1e5ad990f2",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b03720cf032a10c149",
+      "probabilityScore": 69,
+      "category": "Target",
+      "reason": "GRE 325 meets or exceeds the typical 320; TOEFL 108 clears the typical 105; CGPA 9.0 exceeds the typical 8.5; Over a year of research experience; Offers Computer Science; Located in your preferred country (Canada); Tuition $45,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df3329e7b4c6b84ae1",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b080f7202488ff420b",
+      "probabilityScore": 63,
+      "category": "Target",
+      "reason": "GRE 325 meets or exceeds the typical 315; TOEFL 108 clears the typical 100; CGPA 9.0 exceeds the typical 8.0; Over a year of research experience; Offers Computer Science; Not in your preferred country (Germany); Tuition $3,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df1245f1b5aab18bbe",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b0bc54c6f154fee804",
+      "probabilityScore": 23,
+      "category": "Ambitious",
+      "reason": "GRE 325 meets or exceeds the typical 325; TOEFL 108 clears the typical 105; CGPA 9.0 exceeds the typical 9.0; Over a year of research experience; Offers Computer Science; Not in your preferred country (Singapore); Tuition $30,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956dfddcd79514af1a3f5",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b059c4667133a477ba",
+      "probabilityScore": 12,
+      "category": "Ambitious",
+      "reason": "GRE 325 is below the typical 328; TOEFL 108 clears the typical 108; CGPA 9.0 is below the typical 9.2; Over a year of research experience; Offers Computer Science; Not in your preferred country (Switzerland); Tuition $2,500/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956dfc21a6bce789eb595",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b033b7e39983641729",
+      "probabilityScore": 5,
+      "category": "Ambitious",
+      "reason": "GRE 325 is below the typical 330; TOEFL 108 is below the typical 110; CGPA 9.0 is below the typical 9.5; Over a year of research experience; Offers Computer Science; Not in your preferred country (USA); Tuition $60,000/yr exceeds your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae956df31670fbab6872bb0",
+      "student": "6ae955b059cf04b01eb2b991",
+      "university": "6ae955b018d14f37b3efbd3d",
+      "probabilityScore": 5,
+      "category": "Ambitious",
+      "reason": "GRE 325 is below the typical 332; TOEFL 108 is below the typical 112; CGPA 9.0 is below the typical 9.6; Over a year of research experience; Offers Computer Science; Not in your preferred country (USA); Tuition $58,000/yr exceeds your budget",
+      "featuresUsed": {
+        "greScore": 325,
+        "cgpa": 9,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T03:37:03.899Z",
+      "updatedAt": "2026-11-03T03:37:03.899Z"
+    },
+    {
+      "_id": "6ae9662309e5c4fb9b1c935b",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b0d11b03020937f6ae",
+      "probabilityScore": 95,
+      "category": "Safe",
+      "reason": "GRE 320 meets or exceeds the typical 305; TOEFL 105 clears the typical 90; CGPA 8.7 exceeds the typical 7.2; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $28,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623eff985a4d6854ac0",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b0b78e79852bffa74b",
+      "probabilityScore": 95,
+      "category": "Safe",
+      "reason": "GRE 320 meets or exceeds the typical 305; TOEFL 105 clears the typical 90; CGPA 8.7 exceeds the typical 7.5; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $35,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623f2013b6bcb634b7e",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b03db13f553818c60e",
+      "probabilityScore": 90,
+      "category": "Safe",
+      "reason": "GRE 320 meets or exceeds the typical 312; TOEFL 105 clears the typical 94; CGPA 8.7 exceeds the typical 7.8; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $40,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623a129d4281fb3d254",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b06563228ea9bf96bf",
+      "probabilityScore": 81,
+      "category": "Safe",
+      "reason": "GRE 320 meets or exceeds the typical 310; TOEFL 105 clears the typical 95; CGPA 8.7 exceeds the typical 7.8; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $20,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623f596c7e6107f5161",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b07d059448a32ae401",
+      "probabilityScore": 71,
+      "category": "Safe",
+      "reason": "GRE 320 meets or exceeds the typical 315; TOEFL 105 clears the typical 100; CGPA 8.7 exceeds the typical 8.3; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $32,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623eb1757d1bad29ed9",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b02c567de0523b0964",
+      "probabilityScore": 64,
+      "category": "Target",
+      "reason": "GRE 320 meets or exceeds the typical 318; TOEFL 105 clears the typical 100; CGPA 8.7 exceeds the typical 8.2; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $38,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae9662352aad8bab922d19d",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b080f7202488ff420b",
+      "probabilityScore": 62,
+      "category": "Target",
+      "reason": "GRE 320 meets or exceeds the typical 315; TOEFL 105 clears the typical 100; CGPA 8.7 exceeds the typical 8.0; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $3,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623c23e93f660829d89",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b0b2e0e0794f43292f",
+      "probabilityScore": 39,
+      "category": "Ambitious",
+      "reason": "GRE 320 meets or exceeds the typical 318; TOEFL 105 clears the typical 100; CGPA 8.7 exceeds the typical 8.6; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $42,000/yr exceeds your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623921dbe50a121dbf5",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b03720cf032a10c149",
+      "probabilityScore": 30,
+      "category": "Ambitious",
+      "reason": "GRE 320 meets or exceeds the typical 320; TOEFL 105 clears the typical 105; CGPA 8.7 exceeds the typical 8.5; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $45,000/yr exceeds your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae96623fa8e4d476f8da076",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b0bc54c6f154fee804",
+      "probabilityScore": 22,
+      "category": "Ambitious",
+      "reason": "GRE 320 is below the typical 325; TOEFL 105 clears the typical 105; CGPA 8.7 is below the typical 9.0; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $30,000/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae9662353574035397f833f",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b059c4667133a477ba",
+      "probabilityScore": 11,
+      "category": "Ambitious",
+      "reason": "GRE 320 is below the typical 328; TOEFL 105 is below the typical 108; CGPA 8.7 is below the typical 9.2; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $2,500/yr fits your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae966233ee1e0fc4f1eae08",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b033b7e39983641729",
+      "probabilityScore": 5,
+      "category": "Ambitious",
+      "reason": "GRE 320 is below the typical 330; TOEFL 105 is below the typical 110; CGPA 8.7 is below the typical 9.5; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $60,000/yr exceeds your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    },
+    {
+      "_id": "6ae9662342f35606f06f8e14",
+      "student": "6ae95935446b75f362947d8c",
+      "university": "6ae955b018d14f37b3efbd3d",
+      "probabilityScore": 5,
+      "category": "Ambitious",
+      "reason": "GRE 320 is below the typical 332; TOEFL 105 is below the typical 112; CGPA 8.7 is below the typical 9.6; Over a year of research experience; Two or more years of work experience; Offers ms computer science; Tuition $58,000/yr exceeds your budget",
+      "featuresUsed": {
+        "greScore": 320,
+        "cgpa": 8.7,
+        "researchExperience": 12
+      },
+      "createdAt": "2026-11-03T04:42:11.361Z",
+      "updatedAt": "2026-11-03T04:42:11.361Z"
+    }
+  ]
+}

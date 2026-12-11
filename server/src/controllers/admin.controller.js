@@ -3,17 +3,17 @@ const University = require("../models/University");
 const StudentProfile = require("../models/StudentProfile");
 const ConsultantProfile = require("../models/ConsultantProfile");
 const Application = require("../models/Application");
+const { clone, attachOne } = require("../utils/serialize");
 
 // @desc    Get all users
 // @route   GET /api/admin/users
 // @access  Private (Admin)
 exports.getUsers = async (req, res) => {
   try {
-    const users = await User.find({}).select("-password");
-    res.json(users);
+    return res.json(User.all().map((u) => clone(User.sanitize(u))));
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -22,11 +22,10 @@ exports.getUsers = async (req, res) => {
 // @access  Private (Admin)
 exports.getUniversities = async (req, res) => {
   try {
-    const universities = await University.find({});
-    res.json(universities);
+    return res.json(University.all().map(clone));
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -35,24 +34,27 @@ exports.getUniversities = async (req, res) => {
 // @access  Private (Admin)
 exports.getAnalytics = async (req, res) => {
   try {
-    const [users, universities, studentProfiles, consultantProfiles, applications] = await Promise.all([
-      User.find({}).select("-password"),
-      University.find({}),
-      StudentProfile.find({}).populate("user", "name email"),
-      ConsultantProfile.find({}).populate("user", "name email"),
-      Application.find({})
-        .populate("student", "name email")
-        .populate("university"),
-    ]);
+    const users = User.all();
+    const universities = University.all();
+    const studentProfiles = StudentProfile.all();
+    const consultantProfiles = ConsultantProfile.all();
 
     const students = users.filter((u) => u.role === "student");
     const consultants = users.filter((u) => u.role === "consultant");
     const admins = users.filter((u) => u.role === "admin");
 
-    // Active users = logged in within the last 30 days (real lastLoginAt data)
-    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    // Applications with student + university attached (populated clones).
+    const applications = Application.all().map((row) => {
+      const doc = clone(row);
+      attachOne(doc, "student", User.findById, "name email");
+      attachOne(doc, "university", University.findById);
+      return doc;
+    });
+
+    // Active users = logged in within the last 30 days.
+    const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const activeUsers = users.filter(
-      (u) => u.lastLoginAt && new Date(u.lastLoginAt) >= thirtyDaysAgo
+      (u) => u.lastLoginAt && new Date(u.lastLoginAt).getTime() >= thirtyDaysAgo
     ).length;
 
     // ---- Application status statistics ----
@@ -78,17 +80,19 @@ exports.getAnalytics = async (req, res) => {
     // ---- Most applied colleges ----
     const collegeCounts = {};
     applications.forEach((a) => {
-      const id = a.university?._id?.toString() || a.universityName || "Unknown";
+      const id = a.university?._id || a.universityName || "Unknown";
       if (!collegeCounts[id]) {
         collegeCounts[id] = {
-          university: a.university || { name: a.universityName || "Unknown", country: a.country },
+          university:
+            a.university || { name: a.universityName || "Unknown", country: a.country },
           count: 0,
         };
       }
       collegeCounts[id].count += 1;
     });
-    const mostAppliedColleges = Object.values(collegeCounts)
-      .sort((a, b) => b.count - a.count);
+    const mostAppliedColleges = Object.values(collegeCounts).sort(
+      (a, b) => b.count - a.count
+    );
 
     // ---- Popular courses ----
     const courseCounts = {};
@@ -103,12 +107,13 @@ exports.getAnalytics = async (req, res) => {
     // ---- Student activity / performance ----
     const profileByUser = {};
     studentProfiles.forEach((p) => {
-      if (p.user) profileByUser[p.user._id.toString()] = p;
+      if (p.user) profileByUser[String(p.user)] = p;
     });
+
     const studentsData = students
       .map((s) => {
         const apps = applications.filter(
-          (a) => a.student?._id?.toString() === s._id.toString()
+          (a) => String(a.student?._id) === String(s._id)
         );
         return {
           user: {
@@ -118,7 +123,7 @@ exports.getAnalytics = async (req, res) => {
             createdAt: s.createdAt,
             lastLoginAt: s.lastLoginAt,
           },
-          profile: profileByUser[s._id.toString()] || null,
+          profile: profileByUser[String(s._id)] || null,
           applicationCount: apps.length,
           applications: apps.map((a) => ({
             _id: a._id,
@@ -135,18 +140,19 @@ exports.getAnalytics = async (req, res) => {
     // ---- Consultant activity / performance ----
     const userById = {};
     users.forEach((u) => {
-      userById[u._id.toString()] = u;
+      userById[String(u._id)] = u;
     });
+
     const consultantsData = consultants
       .map((c) => {
         const cp = consultantProfiles.find(
-          (p) => p.user?._id?.toString() === c._id.toString()
+          (p) => String(p.user) === String(c._id)
         );
         const assignedIds = new Set(
-          (cp?.assignedStudents || []).map((id) => id.toString())
+          (cp?.assignedStudents || []).map((id) => String(id))
         );
         const assignedApps = applications.filter(
-          (a) => a.student && assignedIds.has(a.student._id.toString())
+          (a) => a.student && assignedIds.has(String(a.student._id))
         );
         const latest = assignedApps.reduce(
           (mx, a) =>
@@ -155,6 +161,7 @@ exports.getAnalytics = async (req, res) => {
               : mx,
           null
         );
+
         return {
           user: {
             _id: c._id,
@@ -168,7 +175,7 @@ exports.getAnalytics = async (req, res) => {
             : null,
           assignedStudents: (cp?.assignedStudents || [])
             .map((id) => {
-              const u = userById[id.toString()];
+              const u = userById[String(id)];
               return u ? { _id: u._id, name: u.name, email: u.email } : null;
             })
             .filter(Boolean),
@@ -179,7 +186,15 @@ exports.getAnalytics = async (req, res) => {
       })
       .sort((a, b) => b.applicationCount - a.applicationCount);
 
-    res.json({
+    // Student academic profile attached to each application (for the detail modal).
+    const applicationsWithProfile = applications.map((a) => {
+      const doc = { ...a };
+      doc.studentProfile =
+        (a.student && profileByUser[String(a.student._id)]) || null;
+      return doc;
+    });
+
+    return res.json({
       totals: {
         users: users.length,
         students: students.length,
@@ -221,18 +236,11 @@ exports.getAnalytics = async (req, res) => {
         })),
       students: studentsData,
       consultants: consultantsData,
-      // Full populated applications (studentProfile attached) so the admin
-      // can open the same Student Application Details view as consultants.
-      applications: applications.map((a) => {
-        const obj = a.toObject();
-        obj.studentProfile =
-          profileByUser[a.student?._id?.toString()] || null;
-        return obj;
-      }),
+      applications: applicationsWithProfile,
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -241,15 +249,13 @@ exports.getAnalytics = async (req, res) => {
 // @access  Private (Admin)
 exports.getConsultants = async (req, res) => {
   try {
-    const consultants = await User.find({ role: "consultant" }).select("-password");
-    const profiles = await ConsultantProfile.find({})
-      .populate("user", "name email")
-      .populate("assignedStudents", "name email");
+    const result = User.byRole("consultant").map((c) => {
+      const profile = ConsultantProfile.findByUser(c._id);
+      const assigned = clone(profile?.assignedStudents || [])
+        .map((id) => User.findById(id))
+        .filter(Boolean)
+        .map((u) => ({ _id: u._id, name: u.name, email: u.email }));
 
-    const result = consultants.map((c) => {
-      const profile = profiles.find(
-        (p) => p.user?._id?.toString() === c._id.toString()
-      );
       return {
         _id: c._id,
         name: c.name,
@@ -257,14 +263,14 @@ exports.getConsultants = async (req, res) => {
         profileId: profile?._id || null,
         expertise: profile?.expertise || [],
         bio: profile?.bio || "",
-        assignedStudents: profile?.assignedStudents || [],
+        assignedStudents: assigned,
       };
     });
 
-    res.json(result);
+    return res.json(result);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -273,11 +279,10 @@ exports.getConsultants = async (req, res) => {
 // @access  Private (Admin)
 exports.getStudents = async (req, res) => {
   try {
-    const students = await User.find({ role: "student" }).select("-password");
-    res.json(students);
+    return res.json(User.byRole("student").map((u) => clone(User.sanitize(u))));
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -286,45 +291,39 @@ exports.getStudents = async (req, res) => {
 // @access  Private (Admin)
 exports.updateConsultantStudents = async (req, res) => {
   try {
-    const { studentIds } = req.body;
+    const { studentIds } = req.body || {};
     if (!Array.isArray(studentIds)) {
       return res.status(400).json({ message: "studentIds must be an array" });
     }
 
-    const consultant = await User.findById(req.params.id);
+    const consultant = User.findById(req.params.id);
     if (!consultant || consultant.role !== "consultant") {
       return res.status(404).json({ message: "Consultant not found" });
     }
 
-    // Verify all student IDs exist and are students
-    const validStudents = await User.find({
-      _id: { $in: studentIds },
-      role: "student",
+    // Only keep IDs that exist and really belong to students.
+    const validIds = [...new Set(studentIds.map(String))].filter((id) => {
+      const user = User.findById(id);
+      return user && user.role === "student";
     });
-    const validIds = validStudents.map((s) => s._id);
 
-    // Upsert the consultant profile with the new assigned students
-    let profile = await ConsultantProfile.findOne({ user: consultant._id });
-    if (!profile) {
-      profile = await ConsultantProfile.create({
-        user: consultant._id,
-        expertise: [],
-        bio: "",
-        assignedStudents: validIds,
-      });
-    } else {
-      profile.assignedStudents = validIds;
-      await profile.save();
-    }
+    const profile = await ConsultantProfile.setAssignedStudents(
+      consultant._id,
+      validIds
+    );
 
-    const populated = await profile.populate("assignedStudents", "name email");
-    res.json({
-      message: `Assigned ${validIds.length} students to ${consultant.name}`,
-      assignedStudents: populated.assignedStudents,
+    const assignedStudents = profile.assignedStudents
+      .map((id) => User.findById(id))
+      .filter(Boolean)
+      .map((u) => ({ _id: u._id, name: u.name, email: u.email }));
+
+    return res.json({
+      message: `Assigned ${assignedStudents.length} students to ${consultant.name}`,
+      assignedStudents,
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -333,16 +332,13 @@ exports.updateConsultantStudents = async (req, res) => {
 // @access  Private (Admin)
 exports.addUniversity = async (req, res) => {
   try {
-    const university = await University.create(req.body);
-    res.status(201).json(university);
-  } catch (error) {
-    if (error.name === "ValidationError" || error.code === 11000) {
-      const message = error.code === 11000
-        ? "A university with this name already exists"
-        : Object.values(error.errors || {}).map((e) => e.message).join("; ");
-      return res.status(400).json({ message });
+    const result = await University.create(req.body || {});
+    if (result.error) {
+      return res.status(400).json({ message: result.error });
     }
+    return res.status(201).json(clone(result.university));
+  } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };

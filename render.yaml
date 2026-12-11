@@ -1,6 +1,7 @@
 # Render Blueprint — deploys BOTH the backend (Express) and the ML service.
 # Import this repo on Render with: New -> Blueprint -> select this repo.
-# After import, fill in MONGODB_URI and JWT_SECRET for the api service.
+# After import, fill in JWT_SECRET for the api service.
+# The database is a JSON file (server/data/db.json) - no database service is needed.
 services:
   # --- ML prediction service (FastAPI) ---
   - type: web
@@ -23,8 +24,6 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: MONGODB_URI
-        sync: false # you provide this (MongoDB Atlas connection string)
       - key: JWT_SECRET
         sync: false # you provide this (any long random string)
       - key: ML_SERVICE_URL

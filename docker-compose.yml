@@ -1,17 +1,7 @@
 version: "3.8"
 
 services:
-  # --- MongoDB ---
-  mongodb:
-    image: mongo:7
-    container_name: admitbridge-mongodb
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo-data:/data/db
-    restart: unless-stopped
-
-  # --- Express API Server ---
+  # --- Express API Server (data lives in ./server/data/db.json) ---
   server:
     build: ./server
     container_name: admitbridge-server
@@ -19,11 +9,13 @@ services:
       - "5001:5001"
     environment:
       - PORT=5001
-      - MONGODB_URI=mongodb://mongodb:27017/admitbridge
-      - JWT_SECRET=admitbridge-secret-change-in-production
+      - JWT_SECRET=${JWT_SECRET:-admitbridge-local-dev-secret-change-me}
       - ML_SERVICE_URL=http://ml:8000
+    volumes:
+      # Bind-mount the JSON database so it survives container restarts
+      # and can be seeded from the host with `npm run seed`.
+      - ./server/data:/app/data
     depends_on:
-      - mongodb
       - ml
     restart: unless-stopped
 
@@ -47,6 +39,3 @@ services:
     depends_on:
       - server
     restart: unless-stopped
-
-volumes:
-  mongo-data:

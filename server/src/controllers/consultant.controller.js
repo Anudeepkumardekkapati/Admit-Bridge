@@ -1,7 +1,9 @@
 const ConsultantProfile = require("../models/ConsultantProfile");
 const StudentProfile = require("../models/StudentProfile");
 const Application = require("../models/Application");
+const University = require("../models/University");
 const User = require("../models/User");
+const { clone, attachOne, attachMany } = require("../utils/serialize");
 
 const APPLICATION_STATUSES = [
   "Applied",
@@ -17,47 +19,51 @@ const APPLICATION_STATUSES = [
 // @access  Private (Consultant, Admin)
 exports.getConsultantDashboard = async (req, res) => {
   try {
-    const profile = await ConsultantProfile.findOne({ user: req.user._id })
-      .populate("assignedStudents", "name email");
+    // Auto-create so a newly registered consultant always has a dashboard.
+    const profile = await ConsultantProfile.ensureForUser(req.user._id);
 
-    if (!profile) {
-      return res.status(404).json({ message: "Consultant profile not found" });
-    }
+    const profileDoc = clone(profile);
+    attachMany(
+      profileDoc,
+      "assignedStudents",
+      User.findById,
+      "name email"
+    );
 
-    const assignedStudentIds = profile.assignedStudents.map((s) => s._id);
+    const assignedIds = profile.assignedStudents.map(String);
 
-    // Get profiles for assigned students
-    const studentProfiles = await StudentProfile.find({
-      user: { $in: assignedStudentIds },
-    }).populate("user", "name email");
+    // Academic profiles of the assigned students.
+    const assignedStudentProfiles = StudentProfile.all()
+      .filter((p) => assignedIds.includes(String(p.user)))
+      .map((row) => {
+        const doc = clone(row);
+        attachOne(doc, "user", User.findById, "name email");
+        return doc;
+      });
 
-    // Real applications submitted by students (of the assigned students)
-    const applications = await Application.find({
-      student: { $in: assignedStudentIds },
-    })
-      .populate("student", "name email")
-      .populate("university")
-      .sort({ submittedDate: -1 });
-
-    // Attach each student's academic profile to their application
+    // Real applications submitted by those students, newest first.
     const profileByUser = {};
-    studentProfiles.forEach((p) => {
-      profileByUser[p.user._id.toString()] = p;
-    });
-    const applicationsWithProfile = applications.map((app) => {
-      const appObj = app.toObject();
-      appObj.studentProfile = profileByUser[app.student._id.toString()] || null;
-      return appObj;
+    assignedStudentProfiles.forEach((p) => {
+      if (p.user) profileByUser[String(p.user._id)] = p;
     });
 
-    res.json({
-      profile,
-      assignedStudentProfiles: studentProfiles,
-      applications: applicationsWithProfile,
+    const applications = Application.findByStudents(assignedIds).map((row) => {
+      const doc = clone(row);
+      attachOne(doc, "student", User.findById, "name email");
+      attachOne(doc, "university", University.findById);
+      doc.studentProfile =
+        (doc.student && profileByUser[String(doc.student._id)]) || null;
+      return doc;
+    });
+
+    return res.json({
+      profile: profileDoc,
+      assignedStudentProfiles,
+      applications,
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -66,28 +72,26 @@ exports.getConsultantDashboard = async (req, res) => {
 // @access  Private (Consultant, Admin)
 exports.updateApplicationStatus = async (req, res) => {
   try {
-    const { status } = req.body;
+    const { status } = req.body || {};
+
     if (!APPLICATION_STATUSES.includes(status)) {
       return res.status(400).json({
         message: `Invalid status. Must be one of: ${APPLICATION_STATUSES.join(", ")}`,
       });
     }
 
-    const application = await Application.findById(req.params.id);
+    const application = await Application.updateStatus(req.params.id, status);
     if (!application) {
       return res.status(404).json({ message: "Application not found" });
     }
 
-    application.status = status;
-    await application.save();
+    const populated = clone(application);
+    attachOne(populated, "student", User.findById, "name email");
+    attachOne(populated, "university", University.findById);
 
-    const populated = await application.populate([
-      { path: "student", select: "name email" },
-      { path: "university" },
-    ]);
-    res.json(populated);
+    return res.json(populated);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };

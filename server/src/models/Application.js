@@ -1,71 +1,93 @@
-const mongoose = require("mongoose");
+const { getDb, save, newId } = require("../config/db");
 
-const applicationSchema = new mongoose.Schema(
-  {
-    student: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
-    university: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "University",
-      required: true,
-    },
-    course: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    status: {
-      type: String,
-      enum: [
-        "Draft",
-        "Submitted",
-        "Applied",
-        "Under Review",
-        "Shortlisted",
-        "Accepted",
-        "Rejected",
-        "Waitlisted",
-      ],
-      default: "Applied",
-    },
-    submittedDate: {
-      type: Date,
-      default: Date.now,
-    },
-    // Snapshots so the application keeps the student/college info as of apply time
-    studentName: {
-      type: String,
-      trim: true,
-    },
-    studentEmail: {
-      type: String,
-      trim: true,
-    },
-    universityName: {
-      type: String,
-      trim: true,
-    },
-    country: {
-      type: String,
-      trim: true,
-    },
-    notes: {
-      type: String,
-      trim: true,
-    },
-  },
-  { timestamps: true }
-);
+/** Application tracking repository (replaces the Mongoose model). */
+const STATUSES = [
+  "Draft",
+  "Submitted",
+  "Applied",
+  "Under Review",
+  "Shortlisted",
+  "Accepted",
+  "Rejected",
+  "Waitlisted",
+];
 
-// Prevent the same student from applying to the same college/course twice
-applicationSchema.index(
-  { student: 1, university: 1, course: 1 },
-  { unique: true }
-);
+const collection = () => getDb().applications;
 
-const Application = mongoose.model("Application", applicationSchema);
+const all = () => collection();
 
-module.exports = Application;
+const findById = (id) =>
+  id ? collection().find((a) => a._id === String(id)) || null : null;
+
+const findByStudent = (studentId) =>
+  collection()
+    .filter((a) => a.student === String(studentId))
+    .sort(
+      (a, b) => new Date(b.submittedDate) - new Date(a.submittedDate)
+    );
+
+const findByStudents = (studentIds) => {
+  const wanted = new Set((studentIds || []).map(String));
+  return collection()
+    .filter((a) => wanted.has(String(a.student)))
+    .sort(
+      (a, b) => new Date(b.submittedDate) - new Date(a.submittedDate)
+    );
+};
+
+/** Enforces the unique (student, university, course) rule from the old index. */
+function existsFor(studentId, universityId, course) {
+  const needle = String(course || "").trim().toLowerCase();
+  return (
+    collection().find(
+      (a) =>
+        a.student === String(studentId) &&
+        a.university === String(universityId) &&
+        String(a.course || "").trim().toLowerCase() === needle
+    ) || null
+  );
+}
+
+async function create(fields = {}) {
+  const now = new Date().toISOString();
+  const application = {
+    _id: newId(),
+    ...fields,
+    status: STATUSES.includes(fields.status) ? fields.status : "Applied",
+    submittedDate: fields.submittedDate || now,
+    createdAt: now,
+    updatedAt: now,
+  };
+  collection().push(application);
+  await save();
+  return application;
+}
+
+async function createMany(list) {
+  const docs = [];
+  for (const fields of list) {
+    docs.push(await create(fields));
+  }
+  return docs;
+}
+
+async function updateStatus(id, status) {
+  const application = findById(id);
+  if (!application) return null;
+  application.status = status;
+  application.updatedAt = new Date().toISOString();
+  await save();
+  return application;
+}
+
+module.exports = {
+  STATUSES,
+  all,
+  findById,
+  findByStudent,
+  findByStudents,
+  existsFor,
+  create,
+  createMany,
+  updateStatus,
+};

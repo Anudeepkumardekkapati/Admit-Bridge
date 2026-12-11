@@ -1,47 +1,58 @@
 # AdmitBridge — Deployment Status (save point)
 
-Updated: Aug 12, 2026 (evening)
+Updated: Nov 3, 2026
 
-## ✅ Already done — do not redo
+## Current state — MongoDB removed
 
-- Code pushed to GitHub: `Anudeepkumardekkapati/Admit-Bridge` (branch `main`, latest commit `97383c9`)
-- Deployment configs in repo: `render.yaml` (Blueprint) + `vercel.json` (root dir `client`, SPA rewrites)
-- Backend reads `PORT`, `MONGODB_URI`, `JWT_SECRET`, `ML_SERVICE_URL` from environment variables (no hardcoded secrets)
-- MongoDB Atlas cluster **Cluster0** exists; **database already seeded** (13 universities, users, 5 applications)
-  - DB user: `kumaranudeep00_db_user` (password in this chat history)
-- Render backend service **created**: `admitbridge-server` — Node, root `server`, build `npm install`, start `node server.js`, health path `/api/health`, env vars `MONGODB_URI`, `JWT_SECRET`, `ML_SERVICE_URL`
-  - ⚠️ First deploy FAILED with `MongoDB connection error: ... IP that isn't whitelisted` — this is the one thing to fix (below)
+The backend no longer uses MongoDB/Mongoose anywhere. All data lives in
+`server/data/db.json`, so there is **no Atlas cluster, no connection string and
+no IP-whitelist step**. The old blocker documented below this section ("IP that
+isn't whitelisted") is obsolete and can be ignored.
 
-## ⏭️ Step 1 — Fix Atlas IP whitelist (the current blocker)
+## ✅ Done
 
-1. Open MongoDB Atlas → left sidebar → **SECURITY → Network Access**
-2. Click the **Network Access** tab (not "Database Access")
-3. Click **+ Add IP Address** → select **Allow access from anywhere** (`0.0.0.0/0`) → **Confirm**
-4. Wait ~2 minutes until the row shows **Active**
+- Mongoose and the `mongodb` driver removed from `server/package.json`.
+- `src/config/db.js` is now a JSON store: in-memory reads, serialized atomic
+  writes (temp file → rename), 24-hex id generation.
+- Every model in `src/models/` rewritten as a repository over that store;
+  every controller, route and middleware ported off Mongoose.
+- Passwords still bcrypt-hashed; JWT auth and all API routes unchanged.
+- `MONGODB_URI` removed from `.env`, `.env.example`, `render.yaml`,
+  `docker-compose.yml` and `setup.sh`.
+- `npm run seed` populates the JSON file (13 universities, 4 users, 2 student
+  profiles, 1 consultant profile, 5 applications, 8 predictions).
+- Docs rewritten: `README.md`, `SETUP.md`, `DEPLOY.md`, `ARCHITECTURE.md`.
 
-## ⏭️ Step 2 — Redeploy backend on Render
+## Verification (local, all passing)
 
-1. Render → **admitbridge-server** service → **Manual Deploy** ▾ → **Deploy latest commit**
-2. Success looks like: `MongoDB connected: ac-...mongodb.net` then `AdmitBridge server running on ...`
-3. Verify in browser: `https://admitbridge-server.onrender.com/api/health` → `{"status":"ok",...}`
+| Check | Result |
+|---|---|
+| `GET /api/health` | `{"status":"ok","service":"admitbridge-server"}` |
+| `GET :8000/health` | `{"status":"ok","service":"admitbridge-ml"}` |
+| Client on `:5173` | HTTP 200, React mount point present |
+| Student / consultant / admin login | all return JWTs with correct roles |
+| Student registration | creates account, password stored as bcrypt hash |
+| Admin → assign students to consultant | persists; consultant sees them |
+| Consultant dashboard | assigned students + their applications |
+| `POST /api/prediction/generate` | `usedML=true`, 13 predictions |
+| Client lint / build | 0 errors, build succeeds |
 
-## ⏭️ Step 3 — Create the ML service (if not created yet)
+## ⏭️ Remaining deploy steps
 
-- Render → New → Web Service → repo Admit-Bridge
-- Name `admitbridge-ml` · Language **Python 3** · Branch `main` · Root directory `ml`
-- Build: `pip install -r requirements.txt` · Start: `uvicorn app:app --host 0.0.0.0 --port $PORT`
-- Health check path `/health` (optional). Wait for **Live**, copy its URL.
-- Backend already has `ML_SERVICE_URL` set — update it if the URL differs from `https://admitbridge-ml.onrender.com`
-
-## ⏭️ Step 4 — Deploy frontend on Vercel (the share link)
-
-1. vercel.com → Add New Project → import Admit-Bridge (auto-detects from `vercel.json`)
-2. Env var: `VITE_API_URL` = `https://admitbridge-server.onrender.com/api`
-3. Deploy → share `https://admitbridge.vercel.app`
+1. **Render** → New → Blueprint → import the repo (`render.yaml` creates
+   `admitbridge-server` + `admitbridge-ml`). Provide `JWT_SECRET` only.
+2. **Seed the deployed API** — `cd server && npm run seed` with
+   `ML_SERVICE_URL` pointing at the deployed ML service, then commit
+   `server/data/db.json` so the demo data survives Render's ephemeral restarts.
+3. **Vercel** → import repo (auto-detects `client/` via `vercel.json`) → set
+   `VITE_API_URL=https://admitbridge-server.onrender.com/api` → Deploy.
 
 ## 📝 Notes / gotchas
 
-- Render free instances **spin down after ~15 min idle** and can take ~50 s to wake (first request). Just refresh.
-- If a deploy shows `MongoDB connection error: ... IP that isn't whitelisted` again → fix Atlas access list, then Manual Deploy. Never a code change.
-- Demo logins (password `password123` for all): `student@admitbridge.com`, `anudeep@example.com`, `consultant@admitbridge.com`, `admin@admitbridge.com`
-- The real `MONGODB_URI` (with password) and `JWT_SECRET` are only in this chat / Render's env settings — never commit them.
+- Render free instances **spin down after ~15 min idle** and can take ~50 s to wake.
+- `server/data/db.json` is the whole database. Delete it and run
+  `cd server && npm run seed` for a clean reset.
+- Demo logins (password `password123` for all): `student@admitbridge.com`,
+  `anudeep@example.com`, `consultant@admitbridge.com`, `admin@admitbridge.com`
+- `JWT_SECRET` lives in `server/.env` (gitignored) and Render's env settings —
+  never commit it.

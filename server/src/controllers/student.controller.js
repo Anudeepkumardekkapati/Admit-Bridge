@@ -2,37 +2,37 @@ const StudentProfile = require("../models/StudentProfile");
 const Prediction = require("../models/Prediction");
 const Application = require("../models/Application");
 const University = require("../models/University");
+const { clone, attachOne } = require("../utils/serialize");
 
 // @desc    Get student profile
 // @route   GET /api/student/profile
 // @access  Private (Student)
 exports.getStudentProfile = async (req, res) => {
   try {
-    const profile = await StudentProfile.findOne({ user: req.user._id });
+    const profile = StudentProfile.findByUser(req.user._id);
     if (!profile) {
       return res.status(404).json({ message: "Profile not found" });
     }
-    res.json(profile);
+    return res.json(clone(profile));
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
-// @desc    Update student profile
+// @desc    Update student profile (upsert)
 // @route   PUT /api/student/profile
 // @access  Private (Student)
 exports.updateStudentProfile = async (req, res) => {
   try {
-    const profile = await StudentProfile.findOneAndUpdate(
-      { user: req.user._id },
-      { $set: req.body },
-      { new: true, runValidators: true, upsert: true }
+    const profile = await StudentProfile.upsertByUser(
+      req.user._id,
+      req.body || {}
     );
-    res.json(profile);
+    return res.json(clone(profile));
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -41,13 +41,15 @@ exports.updateStudentProfile = async (req, res) => {
 // @access  Private (Student)
 exports.getStudentApplications = async (req, res) => {
   try {
-    const applications = await Application.find({ student: req.user._id })
-      .populate("university")
-      .sort({ submittedDate: -1 });
-    res.json(applications);
+    const applications = Application.findByStudent(req.user._id).map((row) => {
+      const doc = clone(row);
+      attachOne(doc, "university", University.findById);
+      return doc;
+    });
+    return res.json(applications);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -56,25 +58,20 @@ exports.getStudentApplications = async (req, res) => {
 // @access  Private (Student)
 exports.createApplication = async (req, res) => {
   try {
-    const { universityId, course, notes } = req.body;
+    const { universityId, course, notes } = req.body || {};
+
     if (!universityId || !course) {
       return res
         .status(400)
         .json({ message: "universityId and course are required" });
     }
 
-    const university = await University.findById(universityId);
+    const university = University.findById(universityId);
     if (!university) {
       return res.status(404).json({ message: "University not found" });
     }
 
-    // Prevent the same student from applying to the same college/course twice
-    const existing = await Application.findOne({
-      student: req.user._id,
-      university: universityId,
-      course: course.trim(),
-    });
-    if (existing) {
+    if (Application.existsFor(req.user._id, university._id, course)) {
       return res.status(400).json({
         message: "You have already applied to this college for this course",
       });
@@ -83,20 +80,38 @@ exports.createApplication = async (req, res) => {
     const application = await Application.create({
       student: req.user._id,
       university: university._id,
-      course: course.trim(),
+      course: String(course).trim(),
       status: "Applied",
-      submittedDate: new Date(),
+      submittedDate: new Date().toISOString(),
       studentName: req.user.name,
       studentEmail: req.user.email,
       universityName: university.name,
       country: university.country,
-      notes: notes || undefined,
+      ...(notes ? { notes: String(notes) } : {}),
     });
 
-    const populated = await application.populate("university");
-    res.status(201).json(populated);
+    const populated = clone(application);
+    attachOne(populated, "university", University.findById);
+
+    return res.status(201).json(populated);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
+// @desc    Get saved predictions for the logged-in student
+// @route   GET /api/student/predictions  (legacy helper, unused by the UI)
+exports.getPredictionsForStudent = async (req, res) => {
+  try {
+    const predictions = Prediction.findByStudent(req.user._id).map((row) => {
+      const doc = clone(row);
+      attachOne(doc, "university", University.findById);
+      return doc;
+    });
+    return res.json(predictions);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server error" });
   }
 };

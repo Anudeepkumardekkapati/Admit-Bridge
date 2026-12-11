@@ -1,5 +1,8 @@
 # AdmitBridge — Local Setup Guide
 
+No database server is needed: the backend stores everything in the JSON file
+`server/data/db.json`.
+
 ## Option 1: Docker (Recommended — Easiest)
 
 ### Prerequisites
@@ -7,13 +10,17 @@
 
 ### Steps
 1. Open terminal in this folder
-2. Run the setup script:
+2. Seed the JSON database once (so the container starts with demo data):
+   ```bash
+   cd server && npm install && npm run seed && cd ..
+   ```
+3. Run the setup script:
    ```bash
    chmod +x setup.sh
    ./setup.sh
    ```
-3. Open http://localhost:5173 in your browser
-4. Use the demo login buttons to log in as Student/Consultant/Admin
+4. Open http://localhost:5173 in your browser
+5. Use the demo login buttons to log in as Student/Consultant/Admin
 
 ### Manual Docker Commands
 ```bash
@@ -26,7 +33,7 @@ docker compose logs -f
 # Stop all services
 docker compose down
 
-# Stop and remove all data (fresh start)
+# Stop and remove all data (fresh start — re-run `npm run seed` afterwards)
 docker compose down -v
 ```
 
@@ -37,36 +44,47 @@ docker compose down -v
 ### Prerequisites
 - [Node.js](https://nodejs.org/) v18+ installed
 - [Python](https://python.org/) 3.10+ installed
-- [MongoDB](https://www.mongodb.com/) running locally
 
 ### Steps
 
-#### 1. Start MongoDB
+#### 1. Install dependencies
 ```bash
-mongod --dbpath ~/data/db
-```
-
-#### 2. Start Backend Server
-```bash
-cd server
-npm install
-PORT=5001 node server.js
-```
-
-#### 3. Start ML Service
-```bash
+cd server && npm install && cd ..
+cd client && npm install && cd ..
 cd ml
 python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn app:app --port 8000
+cd ..
 ```
 
-#### 4. Start Frontend
+#### 2. Configure environment
 ```bash
-cd client
-npm install
-npm run dev
+cp server/.env.example server/.env
+# Edit server/.env and set JWT_SECRET to a long random string
+```
+
+#### 3. Seed the JSON database
+```bash
+cd server && npm run seed && cd ..
+```
+
+#### 4. Start all three services
+```bash
+./start.sh
+```
+
+Or start them individually:
+
+```bash
+# ML service (port 8000)
+cd ml && ./venv/bin/uvicorn app:app --port 8000
+
+# Backend server (port 5001)
+cd server && PORT=5001 node server.js
+
+# Frontend (port 5173)
+cd client && npm run dev
 ```
 
 #### 5. Open http://localhost:5173
@@ -75,24 +93,32 @@ npm run dev
 
 ## Demo Login Credentials
 
+Password for every account is `password123`.
+
 | Role | Email | Password |
 |------|-------|----------|
-| 🎓 Student | anu@gmail.com | password123 |
-| 💼 Consultant | priya@consultancy.com | priya123 |
+| 🎓 Student | student@admitbridge.com | password123 |
+| 💼 Consultant | consultant@admitbridge.com | password123 |
 | 🛡️ Admin | admin@admitbridge.com | password123 |
+
+A second demo student is also seeded: `anudeep@example.com` / `password123`.
 
 ---
 
 ## Troubleshooting
 
 ### "Port already in use"
-Another service is using the port. Stop it or change the port.
-
-### "MongoDB connection error"
-Make sure MongoDB is running: `mongod --dbpath ~/data/db`
+Another service is using the port. Stop it (`./stop.sh`) or change the port.
 
 ### "Module not found"
 Run `npm install` in the respective folder.
 
+### The data looks wrong or stale
+Delete `server/data/db.json` and re-seed:
+```bash
+cd server && npm run seed
+```
+
 ### Docker issues
-Try: `docker compose down -v && docker compose up --build`
+Try `docker compose down -v && docker compose up --build`, then re-seed with
+`cd server && npm install && npm run seed`.
